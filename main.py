@@ -23,7 +23,7 @@ class DataSummaryApp:
         self.root.geometry("700x800")
         
         # --- 样式配置 ---
-        # 调整为12号字，对于路径显示来说足够清晰且不破坏布局
+        # 调整为12号字
         self.font_main = ("Microsoft YaHei UI", 13)
         self.font_bold = ("Microsoft YaHei UI", 13, "bold")
         self.font_small = ("Microsoft YaHei UI", 12)
@@ -104,7 +104,7 @@ class DataSummaryApp:
         ttk.Button(frame_btns, text="➕ 添加文件", command=self.add_files).pack(side="left", padx=(0, 10))
         ttk.Button(frame_btns, text="🗑️ 清空列表", command=self.clear_list).pack(side="left")
         
-        # 右侧主行动按钮 (使用tk.Button以自定义颜色，ttk难以着色)
+        # 右侧主行动按钮 (使用tk.Button以自定义颜色)
         self.btn_run = tk.Button(
             frame_btns, 
             text="🚀 开始汇总匹配", 
@@ -165,7 +165,7 @@ class DataSummaryApp:
         filepath = os.path.normpath(filepath)
         if filepath not in self.files:
             self.files.append(filepath)
-            self.listbox.insert(tk.END, f" 📄 {filepath}") # 添加图标让列表更好看
+            self.listbox.insert(tk.END, f" 📄 {filepath}") # 添加图标
 
     def clear_list(self):
         self.files = []
